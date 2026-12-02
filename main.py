@@ -1,6 +1,7 @@
-def main():
-    print("Hello from docsprocessor!")
+from fastapi import FastAPI
 
+from apps.api.routes.documents import router
 
-if __name__ == "__main__":
-    main()
+app = FastAPI()
+
+app.include_router(router, prefix="/documents", tags=["Documents"])
